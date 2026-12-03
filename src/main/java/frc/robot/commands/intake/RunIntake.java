@@ -11,18 +11,18 @@ public class RunIntake extends Command {
   public RunIntake(Intake intake, double speed) {
     this.intake = intake;
     this.speed = speed;
-    // TODO Part 2: tell the scheduler this command needs the intake.
-    //   Hint: addRequirements(...)
+    
+    addRequirements(intake);
   }
 
   @Override
   public void initialize() {
-    // TODO Part 2: start the intake at this command's speed.
+    intake.setSpeed(speed);
   }
 
   @Override
   public void end(boolean interrupted) {
-    // TODO Part 2: stop the intake.
+    intake.setSpeed(0.0);
   }
 
   // No isFinished(): it returns false by default, so this runs until it is interrupted.
