@@ -15,24 +15,27 @@ public class ArmToAngle extends Command {
   public ArmToAngle(Arm arm, double target) {
     this.arm = arm;
     this.target = target;
-    // TODO Part 4: this command needs the arm.
+    
+    addRequirements(arm);
   }
 
   @Override
   public void execute() {
-    // TODO Part 4: work out the error (target - arm.getAngle()), then
-    //   arm.setSpeed(ArmConstants.PRESET_SPEED * Math.signum(error));
+    arm.setSpeed(ArmConstants.PRESET_SPEED * Math.signum(getError()));
   }
 
   @Override
   public boolean isFinished() {
     // TODO Part 4: return true when the arm is within ArmConstants.ANGLE_TOLERANCE of the target.
-    //   Hint: Math.abs(...)
-    return false;
+    return Math.abs(getError()) <= ArmConstants.ANGLE_TOLERANCE;
+  }
+
+  private double getError() {
+    return target - arm.getAngle();
   }
 
   @Override
   public void end(boolean interrupted) {
-    // TODO Part 4: stop the arm.
+    arm.setSpeed(0);
   }
 }

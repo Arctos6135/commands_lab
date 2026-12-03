@@ -3,7 +3,9 @@ package frc.robot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.Autos;
+import frc.robot.commands.arm.ArmToAngle;
 import frc.robot.commands.arm.ManualArm;
+import frc.robot.constants.ArmConstants;
 import frc.robot.constants.ControllerConstants;
 import frc.robot.commands.intake.RunIntake;
 import frc.robot.constants.IntakeConstants;
@@ -31,8 +33,8 @@ public class RobotContainer {
     driver.a().whileTrue(new RunIntake(intake, IntakeConstants.INTAKE_SPEED));
     driver.b().whileTrue(new RunIntake(intake, IntakeConstants.EJECT_SPEED));
 
-    // TODO Part 4: tap Y for new ArmToAngle(arm, ArmConstants.UP_ANGLE),
-    //   and X for ArmConstants.DOWN_ANGLE. (Use onTrue.)
+    driver.y().onTrue(new ArmToAngle(arm, ArmConstants.UP_ANGLE));
+    driver.x().onTrue(new ArmToAngle(arm, ArmConstants.DOWN_ANGLE));
   }
 
   public Command getAutonomousCommand() {
