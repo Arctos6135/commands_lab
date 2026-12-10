@@ -15,6 +15,7 @@ public class ManualArm extends Command {
     this.arm = arm;
     this.stick = stick;
     // TODO Part 3: this command needs the arm.
+    addRequirements(arm);
   }
 
   @Override
@@ -22,10 +23,12 @@ public class ManualArm extends Command {
     // TODO Part 3: read the stick with stick.getAsDouble(),
     //   pass it through MathUtil.applyDeadband(value, ArmConstants.STICK_DEADBAND),
     //   and send the result to arm.setSpeed(...).
+    arm.setSpeed(MathUtil.applyDeadband(stick.getAsDouble(), ArmConstants.STICK_DEADBAND));
   }
 
   @Override
   public void end(boolean interrupted) {
     // TODO Part 3: stop the arm.
+    arm.setSpeed(0.0);
   }
 }
