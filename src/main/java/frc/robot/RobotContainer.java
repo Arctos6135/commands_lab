@@ -4,6 +4,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.Autos;
+import frc.robot.commands.arm.ManualArm;
 import frc.robot.commands.intake.RunIntake;
 import frc.robot.constants.ControllerConstants;
 import frc.robot.constants.IntakeConstants;
@@ -22,6 +23,7 @@ public class RobotContainer {
     // stick:
     // arm.setDefaultCommand(new ManualArm(arm, () -> -driver.getLeftY()));
     // (VS Code will offer to add the import for ManualArm.)
+    arm.setDefaultCommand(new ManualArm(arm, () -> -driver.getLeftY()));
 
     configureBindings();
   }
